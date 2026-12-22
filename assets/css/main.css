@@ -3754,7 +3754,7 @@ a:hover h3 {
 
 /* popup e */
 #experience_box {
-  height: 900px;
+  height: 750px;
   background-image: url(../images/bg1.png);
   background-position: center bottom;
   background-repeat: no-repeat;
@@ -4806,4 +4806,88 @@ ul.contactme li a img {
 .spanRomanticGumi {
   font-family: 'RomanticGumi';
   font-size: 28px;
+}
+
+#post_wrap .artwork_slider_wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+#post_wrap .posts2.artwork-track {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: flex-start !important;
+  gap: 3em !important;
+  overflow: visible !important;
+  scroll-behavior: auto !important;
+  will-change: transform;
+}
+
+#post_wrap .posts2.artwork-track::-webkit-scrollbar {
+  display: none;
+}
+
+#post_wrap .posts2.artwork-track > article.artwork-slide {
+  flex: 0 0 calc((100% - 6em) / 3) !important;
+  width: calc((100% - 6em) / 3) !important;
+  min-width: calc((100% - 6em) / 3) !important;
+  max-width: calc((100% - 6em) / 3) !important;
+  margin: 0 !important;
+  scroll-snap-align: start;
+}
+
+#post_wrap .artwork-btn {
+  position: absolute;
+  top: calc(432 / 540 * 50%);
+  transform: translateY(-50%);
+  z-index: 20;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.85);
+  color: #191716;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#post_wrap .artwork-prev { left: 12px; }
+#post_wrap .artwork-next { right: 12px; }
+
+#post_wrap .artwork-btn:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+@media screen and (max-width: 1024px) {
+  #post_wrap .posts2.artwork-track {
+    gap: 2em !important;
+  }
+  #post_wrap .posts2.artwork-track > article.artwork-slide {
+    flex: 0 0 calc((100% - 2em) / 2) !important;
+    width: calc((100% - 2em) / 2) !important;
+    min-width: calc((100% - 2em) / 2) !important;
+    max-width: calc((100% - 2em) / 2) !important;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  #post_wrap .posts2.artwork-track {
+    gap: 1.5em !important;
+  }
+  #post_wrap .posts2.artwork-track > article.artwork-slide {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+  }
+  #post_wrap .artwork-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 15px;
+  }
 }
