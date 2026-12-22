@@ -283,3 +283,99 @@ document.addEventListener("mousemove", function (e) {
 
 
 })(jQuery);
+
+(function () {
+  const track = document.getElementById('artworkTrack');
+  const prevBtn = document.getElementById('artworkPrev');
+  const nextBtn = document.getElementById('artworkNext');
+  if (!track || !prevBtn || !nextBtn) return;
+
+  let isAnimating = false;
+  let fallbackTimer = null;
+
+  track.style.scrollBehavior = 'auto';
+
+  function getStep() {
+    const slides = track.children;
+    if (slides.length < 2) return 0;
+    const gap = parseFloat(getComputedStyle(track).gap) || 0;
+    return slides[0].getBoundingClientRect().width + gap;
+  }
+
+  function finishTransition(callback) {
+    clearTimeout(fallbackTimer);
+    let done = false;
+
+    const complete = () => {
+      if (done) return;
+      done = true;
+      track.removeEventListener('transitionend', onEnd);
+      clearTimeout(fallbackTimer);
+      callback();
+    };
+
+    const onEnd = (e) => {
+      if (e.target === track && e.propertyName === 'transform') {
+        complete();
+      }
+    };
+
+    track.addEventListener('transitionend', onEnd);
+    fallbackTimer = setTimeout(complete, 420);
+  }
+
+  function rotateNext() {
+    const slides = Array.from(track.querySelectorAll('.artwork-slide'));
+    if (slides.length <= 1 || isAnimating) return;
+
+    const step = getStep();
+    if (!step) return;
+
+    isAnimating = true;
+    track.style.transition = 'none';
+    track.style.transform = 'translateX(0px)';
+    void track.offsetWidth;
+
+    track.style.transition = 'transform 0.35s ease';
+    track.style.transform = `translateX(${-step}px)`;
+
+    finishTransition(() => {
+      track.style.transition = 'none';
+      track.style.transform = 'translateX(0px)';
+      track.appendChild(slides[0]); // [1,2,3,4] -> [2,3,4,1]
+      void track.offsetWidth;
+      track.style.transition = '';
+      isAnimating = false;
+    });
+  }
+
+  function rotatePrev() {
+    const slides = Array.from(track.querySelectorAll('.artwork-slide'));
+    if (slides.length <= 1 || isAnimating) return;
+
+    const step = getStep();
+    if (!step) return;
+
+    isAnimating = true;
+    const lastSlide = slides[slides.length - 1];
+
+    track.style.transition = 'none';
+    track.prepend(lastSlide); // [1,2,3,4] -> [4,1,2,3]
+    track.style.transform = `translateX(${-step}px)`;
+    void track.offsetWidth;
+
+    track.style.transition = 'transform 0.35s ease';
+    track.style.transform = 'translateX(0px)';
+
+    finishTransition(() => {
+      track.style.transition = 'none';
+      track.style.transform = 'translateX(0px)';
+      void track.offsetWidth;
+      track.style.transition = '';
+      isAnimating = false;
+    });
+  }
+
+  nextBtn.addEventListener('click', rotateNext);
+  prevBtn.addEventListener('click', rotatePrev);
+})();
